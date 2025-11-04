@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Sentiment Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Feedback Sentiment Analyzer</h1>
+        <p class="description">
+            Upload a CSV or Excel file containing customer feedback to analyze sentiment distribution. 
+            Your file should have a column named <strong>"reviewText"</strong> containing the text to analyze.
+        </p>
+
+        <div class="upload-section">
+            <label for="file-input" class="file-label">
+                <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <span id="file-name">Choose a file (CSV or Excel)</span>
+            </label>
+            <input type="file" id="file-input" accept=".csv,.xlsx" />
+            
+            <button id="analyze-btn" disabled>
+                <span id="btn-text">Analyze</span>
+                <div class="spinner" id="spinner"></div>
+            </button>
+        </div>
+
+        <div id="error-message" class="error-message"></div>
+
+        <div id="chart-container" class="chart-container" style="display: none;">
+            <h2>Sentiment Distribution</h2>
+            <p class="chart-hint">Click on any section to view detailed feedback</p>
+            <canvas id="sentiment-chart"></canvas>
+        </div>
+
+        <div id="reviews-container" class="reviews-container" style="display: none;">
+            <div class="reviews-header">
+                <h3 id="reviews-title"></h3>
+                <button id="close-reviews" class="close-btn">&times;</button>
+            </div>
+            <div id="reviews-list" class="reviews-list"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
